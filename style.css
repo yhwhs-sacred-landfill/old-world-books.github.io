@@ -1,161 +1,54 @@
+:root { --accent: #754124; --page: #f9efdf; }
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("fonts/instrument-serif.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("fonts/dm-sans.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-display: swap;
+}
 :root {
-  color-scheme: dark;
-  --surface: #101311;
-  --panel: #191d19;
-  --ink: #f7f3e9;
-  --muted: #bfc4b9;
-  --line: #363d35;
-  --accent: #d4e88d;
-  font-family: system-ui, sans-serif;
-  background-color: var(--surface);
-  color: var(--ink);
+  color: #28231f;
+  background-color: var(--page);
+  font: 1rem/1.55 "DM Sans", system-ui, sans-serif;
 }
-
 * { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  min-width: 16rem;
-}
-
-a {
-  color: inherit;
-  text-underline-offset: .2em;
-}
-
-a:hover { color: var(--accent); }
-
-a:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 5px;
-}
-
-.shell {
-  width: min(100% - 3rem, 68rem);
-  margin-inline: auto;
-}
-
-.site-header, .site-footer {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: .75rem 2rem;
-  padding-block: 1.3rem;
-  font-size: .875rem;
-}
-
-.site-header { border-bottom: 1px solid var(--line); }
-.site-footer { border-top: 1px solid var(--line); }
-
-.site-header a, .site-footer a { font-weight: 650; }
-
-.hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(8rem, 23vw, 16rem);
-  align-items: center;
-  gap: clamp(2rem, 7vw, 7rem);
-  padding-block: clamp(3.5rem, 8vw, 7.5rem);
-}
-
-h1, h2, p { margin: 0; }
-
-h1 {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(3rem, 8.1vw, 7.5rem);
-  font-weight: 400;
-  line-height: .95;
-  letter-spacing: -.055em;
-  text-wrap: balance;
-}
-
-.subtitle {
-  margin-top: 1rem;
-  color: var(--accent);
-  font-size: 1.2rem;
-}
-
-.intro {
-  margin-top: 1.4rem;
-  max-width: 39ch;
-  color: var(--muted);
-  font-size: clamp(1.1rem, 1.75vw, 1.4rem);
-  line-height: 1.55;
-}
-
-.identity {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1;
-  padding: 14%;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: var(--panel);
-  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 17%, var(--panel)), var(--panel) 70%);
-}
-
-.identity img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 50%;
-}
-
-.section {
-  border-top: 1px solid var(--line);
-  padding-block: 1.5rem clamp(3rem, 6vw, 5rem);
-}
-
-.section h2 {
-  margin-bottom: 1.25rem;
-  font-size: 1.15rem;
-  font-weight: 650;
-}
-
-.projects, .directory {
-  display: grid;
-  gap: .75rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.projects { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.directory { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-
-.project, .organization {
-  display: block;
-  height: 100%;
-  padding: 1.125rem;
-  border: 1px solid var(--line);
-  border-radius: .5rem;
-  background: var(--panel);
-  text-decoration: none;
-}
-
-.project:hover, .organization:hover {
-  border-color: var(--accent);
-}
-
-.project-title, .organization {
-  font-weight: 700;
-  text-decoration: underline;
-}
-
-.project p {
-  margin-top: .55rem;
-  color: var(--muted);
-  font-size: .95rem;
-  line-height: 1.5;
-}
-
-@media (max-width: 46rem) {
-  .hero { gap: 1.5rem; }
-  .projects, .directory { grid-template-columns: 1fr; }
-}
-
-@media (max-width: 32rem) {
-  .shell { width: min(100% - 2rem, 68rem); }
-  .hero { grid-template-columns: 1fr; }
-  .identity { grid-row: 1; width: 5.75rem; }
+body { margin: 0; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: .2em; }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.shell { max-width: 70rem; width: calc(100% - 2 * clamp(1rem, 5vw, 4rem)); margin-inline: auto; }
+.skip-link { position: absolute; top: .5rem; left: .5rem; padding: .6rem 1rem; background: var(--page); z-index: 1; }
+.skip-link:not(:focus) { transform: translateY(-180%); }
+.masthead { color: white; background: var(--accent); }
+.masthead-inner, .site-footer { display: flex; gap: .65rem 1.3rem; flex-wrap: wrap; justify-content: space-between; align-items: center; padding-block: .95rem; }
+.masthead a { font-size: .9rem; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(1rem, 4vw, 4rem); padding-block: clamp(2.75rem, 8vw, 7.5rem); }
+.hero img { width: clamp(3.75rem, 18vw, 13rem); border-radius: .35rem; }
+h1, h2, h3, p, figure { margin: 0; }
+h1, h2, h3 { font: 400 1.65rem/1.02 "Instrument Serif", Georgia, serif; }
+h1 { font-size: clamp(3.75rem, 9vw, 8rem); letter-spacing: -.03em; text-wrap: balance; }
+h2 { font-size: clamp(2.2rem, 4.5vw, 4rem); }
+h3 { font-size: clamp(1.65rem, 2.55vw, 2.7rem); }
+.intro { max-width: 52ch; margin-top: 1.2rem; font-size: clamp(1.03rem, 1.7vw, 1.3rem); }
+.project-list { padding: 0; margin: 1.1rem 0 0; list-style: none; border-top: 2px solid var(--accent); }
+.project-list li { border-bottom: 1px solid color-mix(in srgb, var(--accent) 35%, var(--page)); }
+.project-list article, .project-list a { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); align-items: baseline; gap: .65rem 1.5rem; padding: 1.2rem .25rem; }
+.project-list a { text-decoration: none; }
+.project-list a:hover { background: color-mix(in srgb, var(--accent) 8%, var(--page)); }
+.project-list a h3 { text-decoration: underline; text-underline-offset: .16em; text-decoration-thickness: 1px; }
+.project-list p { max-width: 50ch; }
+.project-extra, .archive-note { margin-top: clamp(2rem, 5vw, 4.5rem); }
+.archive-note { font-style: italic; max-width: 40rem; }
+.screens { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); align-items: start; gap: .75rem; margin-block: 1rem; }
+.screens img, .archive-note img { border-radius: .25rem; }
+figcaption { margin-top: .5rem; font-size: .89rem; }
+.site-footer { margin-top: clamp(2rem, 5vw, 4rem); border-top: 1px solid var(--accent); color: var(--accent); }
+@media (max-width: 34rem) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 1.15rem; }
+  .hero img { grid-row: 1; }
+  .project-list article, .project-list a { grid-template-columns: minmax(0, 1fr); }
 }
